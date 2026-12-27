@@ -6,7 +6,7 @@ import tempfile
 from flask import Flask, jsonify, render_template, request, send_file
 from yt_dlp import YoutubeDL
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder="public", static_url_path="")
 
 YT_REGEX = re.compile(
     r"^(https?://)?(www\.)?(youtube\.com/(watch\?v=|shorts/)|youtu\.be/)[\w-]{11}"
